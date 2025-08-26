@@ -1,0 +1,85 @@
+# Build results
+bin/
+obj/
+[Bb]uild/
+[Ll]og/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+
+# Rider (JetBrains)
+.idea/
+*.sln.iml
+
+# Rider caches
+.idea/.idea.*
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/dictionaries
+.idea/shelf/
+.idea/httpRequests/
+
+# Rider plugins
+.idea/**/dataSources/
+.idea/**/dataSources.ids
+.idea/**/dataSources.local.xml
+.idea/**/sqlDataSources.xml
+.idea/**/dynamic.xml
+.idea/**/uiDesigner.xml
+.idea/**/gradle.xml
+
+# Rider project-specific
+*.iml
+*.ipr
+*.iws
+
+# User-specific files
+*.user
+*.userosscache
+*.suo
+*.sln.docstates
+
+# NuGet
+*.nupkg
+*.snupkg
+*.nuspec
+*.nuget.props
+*.nuget.targets
+.nuget/
+
+# Visual Studio
+.vs/
+*.dbmdl
+*.bak
+*.backup
+*.log
+
+# Others
+*.tmp
+*.temp
+*.swp
+*.scc
+*.cache
+*.pdb
+
+# Test results
+TestResult*/
+*.trx
+*.coverage
+*.coveragexml
+
+# Packages (can be restored)
+packages/
+*.ncrunch*
+*.ndoc
+
+# Publish outputs
+publish/
+dist/
+
+# Configurações sensíveis
+appsettings.json
+appsettings.*.json
