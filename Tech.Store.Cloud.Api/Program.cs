@@ -3,6 +3,9 @@ using Tech.Store.Cloud.Api.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Logging.ClearProviders();
+builder.Logging.AddConsole();
+
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
@@ -33,6 +36,24 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-app.MapControllers();
+app.Use(async (context, next) =>
+{
+    app.Logger.LogInformation("Requisição {method} {path} recebida em {time}", 
+        context.Request.Method, context.Request.Path, DateTime.UtcNow);
+
+    await next();
+
+    app.Logger.LogInformation("Resposta {statusCode} enviada para {method} {path} em {time}", 
+        context.Response.StatusCode, context.Request.Method, context.Request.Path, DateTime.UtcNow);
+});
+
+app.MapControllers()
+    .WithMetadata(new { Description = "Endpoints da API de Produtos" });
+
+app.MapGet("/", () =>
+{
+    app.Logger.LogInformation("Hit em / às {time}", DateTime.UtcNow);
+    return "API rodando!";
+});
 
 app.Run();
